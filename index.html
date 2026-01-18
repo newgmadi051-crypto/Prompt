@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Prompt Architect ULTRA</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{
+    background:#000;
+    color:#00e5ff;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.container{
+    width:96%;
+    max-width:1100px;
+    background:#050505;
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 0 60px rgba(0,229,255,.45);
+    animation:glow 4s infinite alternate;
+}
+@keyframes glow{
+    from{box-shadow:0 0 30px rgba(0,229,255,.25)}
+    to{box-shadow:0 0 70px rgba(0,229,255,.6)}
+}
+h1{
+    text-align:center;
+    font-size:38px;
+    text-shadow:0 0 18px #00e5ff;
+}
+.sub{
+    text-align:center;
+    opacity:.8;
+    margin:12px 0 25px;
+}
+select,textarea{
+    width:100%;
+    background:#000;
+    border:2px solid #00e5ff;
+    border-radius:14px;
+    color:#00e5ff;
+    padding:14px;
+    margin-bottom:15px;
+    font-size:16px;
+    box-shadow:0 0 10px rgba(0,229,255,.2);
+}
+textarea{height:100px;resize:none}
+.row{
+    display:flex;
+    gap:15px;
+}
+button{
+    flex:1;
+    padding:15px;
+    border:none;
+    border-radius:14px;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.gen{background:#00e5ff;color:#000}
+.copy{background:transparent;border:2px solid #00e5ff;color:#00e5ff}
+.clear{background:#111;color:#00e5ff;border:2px solid #00e5ff}
+button:hover{box-shadow:0 0 25px #00e5ff}
+.output{
+    margin-top:20px;
+    background:#000;
+    border:2px solid #00e5ff;
+    border-radius:16px;
+    padding:25px;
+    min-height:230px;
+    white-space:pre-wrap;
+    line-height:1.7;
+    box-shadow:0 0 18px rgba(0,229,255,.25);
+}
+.history{
+    margin-top:20px;
+    border-top:1px solid #00e5ff;
+    padding-top:15px;
+    font-size:14px;
+    max-height:150px;
+    overflow:auto;
+}
+footer{text-align:center;margin-top:15px;font-size:13px;opacity:.6}
+.counter{text-align:right;font-size:13px;opacity:.7;margin-top:-8px}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>ELITE PROMPT ARCHITECT</h1>
+<div class="sub">Ultra System Edition — TOP 1% Prompt Engine</div>
+
+<select id="mode">
+<option>Universal Auto-Expert</option>
+<option>Study / Learning</option>
+<option>Business / Money</option>
+<option>Code / Development</option>
+<option>Design / UI UX</option>
+<option>Story / Creative</option>
+</select>
+
+<select id="level">
+<option>Beginner</option>
+<option>Professional</option>
+<option>Expert</option>
+</select>
+
+<select id="style">
+<option>Normal Style</option>
+<option>Premium Style</option>
+<option>Ultra Luxury Style</option>
+</select>
+
+<textarea id="userInput" placeholder="Example: I want to build a futuristic app..."></textarea>
+<div class="counter" id="count">0 characters</div>
+
+<div class="row">
+<button class="gen" onclick="generate()">Generate</button>
+<button class="copy" onclick="copy()">Copy</button>
+<button class="clear" onclick="clearHistory()">Clear</button>
+</div>
+
+<div class="output" id="output"></div>
+
+<div class="history" id="history"></div>
+
+<footer>Elite Prompt Architect • System Intelligence Mode</footer>
+</div>
+
+<script>
+const input=document.getElementById("userInput");
+input.addEventListener("input",()=> {
+document.getElementById("count").innerText=input.value.length+" characters";
+});
+
+function generate(){
+const text=input.value.trim();
+if(!text){alert("Enter your idea.");return;}
+
+const mode=document.getElementById("mode").value;
+const level=document.getElementById("level").value;
+const style=document.getElementById("style").value;
+
+const prompt=`TITLE: Elite Universal Intelligence Prompt
+
+PROMPT:
+"""
+You are an ELITE-level expert AI.
+
+ROLE:
+Automatically assume the most suitable professional role.
+
+OBJECTIVE:
+Execute the user's request at ${level} level using ${style} presentation:
+
+"${text}"
+
+MODE:
+${mode}
+
+EXECUTION RULES:
+• Structured step-by-step reasoning
+• Intelligent gap handling
+• No filler
+• High clarity
+• Professional logic
+
+OUTPUT FORMAT:
+Choose the most effective format automatically.
+
+QUALITY STANDARDS:
+• Accuracy
+• Depth
+• Clean hierarchy
+• Real-world usability
+
+TONE:
+Premium, confident, professional.
+
+FINAL INSTRUCTION:
+Deliver the best possible output as if this were a paid high-level task.
+"""
+`;
+
+document.getElementById("output").textContent=prompt;
+
+const history=document.getElementById("history");
+history.innerHTML+="<div>• "+text+"</div>";
+}
+
+function copy(){
+const t=document.getElementById("output").textContent;
+if(!t){alert("Generate first.");return;}
+navigator.clipboard.writeText(t);
+alert("Copied successfully");
+}
+
+function clearHistory(){
+document.getElementById("history").innerHTML="";
+}
+</script>
+
+</body>
+</html>
